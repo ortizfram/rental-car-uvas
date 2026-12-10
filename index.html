@@ -22,6 +22,100 @@
   <link rel="icon" type="image/png" sizes="96x96" href="./assets/favicon-volante.png">
   <link rel="preload" href="./assets/fuentes/lectura.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/estilos.css?v=2">
+  <style>
+
+/* UVAS / Dirección de arte y movimiento. Sin dependencias externas. */
+:root{--motion:cubic-bezier(.22,1,.36,1);--uva:#6a2143;--papel:#fbfaf8}
+html{scroll-padding-top:5.5rem}
+.cabecera{position:sticky;top:0;z-index:5;background:#fbfaf8f5;backdrop-filter:blur(14px);border-bottom:1px solid #6a21431a}
+.barra{min-height:4.8rem}
+.progreso{position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--uva);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.barra nav>a:not(.boton){position:relative;text-decoration:none}
+.barra nav>a:not(.boton)::after{content:"";position:absolute;bottom:.35rem;left:0;right:0;height:1px;background:var(--uva);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--motion)}
+.barra nav>a:not(.boton):hover::after{transform:scaleX(1)}
+.barra nav>a:not(.boton):hover{text-decoration:none}
+.boton{border-radius:99px;min-height:3.4rem;padding-inline:1.45rem;transition:transform .4s var(--motion),background-color .25s,color .25s,box-shadow .35s}
+.boton-cabecera{min-height:2.8rem;padding-inline:1.15rem}
+.boton .icono{transition:transform .4s var(--motion)}
+@media(hover:hover){.boton:hover{transform:translateY(-3px);box-shadow:0 8px 22px #27102026}.boton:hover .icono{transform:translateX(2px)}}
+.boton:active{transform:translateY(0)}
+.portada{min-height:clamp(35rem,calc(100svh - 4.8rem),58rem);overflow:hidden;align-items:center}
+.portada::before{background:linear-gradient(90deg,#190e16dc,#1e15167d 42%,#1910150d 85%),linear-gradient(0deg,#21101755,transparent 30%)}
+.fondo img{transform:scale(1.015);transform-origin:58% 56%}
+.portada-interior{position:relative;padding-block:4rem 7rem}
+.titular{font-size:clamp(5rem,8.5vw,10rem)}
+.linea-titulo{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.linea-titulo>span{display:block}
+.portada-interior>p{max-width:32ch}
+.indicador-ruta{position:absolute;bottom:1.7rem;left:var(--margen);right:var(--margen);display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.indicador-ruta a{text-decoration:none;display:flex;align-items:center;gap:.65rem;min-height:44px}
+.indicador-ruta a::before{content:"↓";display:grid;place-items:center;border:1px solid #fffc;border-radius:50%;width:2rem;height:2rem;font-size:1rem;transition:transform .35s var(--motion)}
+.indicador-ruta a:hover::before{transform:translateY(4px)}
+.indicador-ruta span{color:#fff;opacity:.9}
+.entregas{background:#fff}
+.lista-entregas{padding-block:2rem}
+.entrega>svg{box-sizing:content-box;background:#f5e9ed;padding:.7rem;border-radius:50%}
+.editorial{padding-block:clamp(4rem,9vw,9rem) clamp(3rem,6vw,6rem);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.65fr);gap:clamp(2rem,7vw,7rem);align-items:end}
+.etiqueta-seccion{display:flex;align-items:center;gap:.65rem;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--uva);margin-bottom:1.2rem}
+.etiqueta-seccion::before{content:"";height:1px;width:2rem;background:currentColor}
+.editorial .titulo-seccion{font-size:clamp(3rem,6.2vw,7rem);max-width:15ch}
+.editorial-copy p{color:var(--secundario);font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.65;margin-bottom:1.4rem}
+.editorial-copy a{display:inline-flex;gap:1.5rem;align-items:center;color:var(--uva);text-decoration:none;font-weight:700;padding-bottom:.4rem;border-bottom:1px solid currentColor}
+.editorial-copy a span{transition:transform .35s var(--motion)}
+.editorial-copy a:hover span{transform:translateX(5px)}
+.recorridos{padding-top:clamp(2rem,4vw,4rem)}
+.recorridos-cabecera{display:flex;align-items:end;justify-content:space-between;gap:2rem;border-top:1px solid var(--borde);padding-top:2rem}
+.recorridos-cabecera .bajada{max-width:32ch;margin-bottom:.4rem}
+.galeria{grid-template-columns:1.25fr 1fr 1fr;gap:clamp(1rem,2.2vw,2.5rem);margin-top:2.5rem}
+.destino:nth-child(2){margin-top:4.5rem}
+.destino:nth-child(3){margin-top:8rem}
+.abrir-foto{height:clamp(16rem,29vw,32rem);overflow:hidden;border-radius:.5rem}
+.abrir-foto img{transition:transform .85s var(--motion),filter .6s}
+.abrir-foto:hover img,.abrir-foto:focus-visible img{transform:scale(1.075)}
+.ampliacion{opacity:1;width:2.65rem;height:2.65rem;transition:background .3s,transform .4s var(--motion)}
+.abrir-foto:hover .ampliacion{background:var(--uva);transform:rotate(-8deg)}
+.destino figcaption{padding-top:1.15rem}
+.destino figcaption::before{content:"MENDOZA / 0" counter(destinos);display:block;color:var(--uva);font-size:.67rem;letter-spacing:.15em;margin-bottom:.5rem;font-weight:700}
+.galeria{counter-reset:destinos}
+.destino{counter-increment:destinos}
+.destino h3{font-size:clamp(2rem,2.6vw,3rem)}
+.proceso{background:#431036;color:#fff;padding-block:clamp(3.5rem,7vw,7rem);overflow:hidden}
+.proceso .etiqueta-seccion{color:#f0c99a}
+.proceso .titulo-seccion{max-width:18ch}
+.proceso .titulo-seccion em{color:#f0c99a}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:clamp(2rem,4vw,4rem) 0 0;gap:clamp(1rem,3vw,3rem)}
+.paso{border-top:1px solid #ffffff65;padding-top:1.4rem}
+.paso-numero{font:400 clamp(3.2rem,5vw,5rem)/1 var(--serif);color:#f0c99a;display:block;margin-bottom:1.2rem}
+.paso h3{font:400 clamp(1.75rem,2.5vw,2.5rem)/1.1 var(--serif);margin-bottom:.7rem}
+.paso p{color:#f7edf3;max-width:33ch}
+.proceso .boton{margin-top:2.5rem}
+.contacto{background:#f3ecef}
+.contacto-interior{padding-block:clamp(3.5rem,8vw,8rem)}
+.contacto .titulo-seccion{font-size:clamp(3rem,5.5vw,6rem)}
+.pie-interior{padding-block:2rem}
+.saltar:focus{z-index:10}
+@media(prefers-reduced-motion:no-preference){
+ .motion-ready .fondo img{animation:entrada-fondo 1.8s var(--motion) both}
+ .motion-ready .linea-titulo>span{animation:entrada-titulo 1.05s var(--motion) both}
+ .motion-ready .linea-titulo:nth-child(2)>span{animation-delay:.12s}
+ .motion-ready .rubro,.motion-ready .portada-interior>p,.motion-ready .portada .boton,.motion-ready .indicador-ruta{animation:entrada-suave .9s var(--motion) both}
+ .motion-ready .portada-interior>p{animation-delay:.23s}
+ .motion-ready .portada .boton{animation-delay:.34s}
+ .motion-ready .indicador-ruta{animation-delay:.44s}
+ .motion-ready .revelar{opacity:0;transform:translate3d(0,25px,0);transition:opacity .7s var(--motion),transform .85s var(--motion);transition-delay:var(--demora,0ms)}
+ .motion-ready .revelar.visible,.motion-ready .revelar:focus-within{opacity:1;transform:none}
+ @keyframes entrada-fondo{from{transform:scale(1.09)}to{transform:scale(1.015)}}
+ @keyframes entrada-titulo{from{transform:translateY(112%);opacity:.25}to{transform:translateY(0);opacity:1}}
+ @keyframes entrada-suave{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:920px){.editorial{grid-template-columns:1fr 1fr;gap:2rem}.entrega>svg{padding:.5rem}.destino:nth-child(2){margin-top:2rem}.destino:nth-child(3){margin-top:4rem}}
+@media(max-width:700px){
+ .barra{min-height:4.1rem}.portada{min-height:clamp(31rem,calc(87svh - 4.1rem),43rem);align-items:start}.portada-interior{padding-block:3rem 5.5rem}.titular{font-size:clamp(3.65rem,13.8vw,6.4rem)}.portada::before{background:linear-gradient(180deg,#21101adb,#20141875 40%,transparent 78%),linear-gradient(0deg,#160d16b3,transparent 22%)}.fondo img{object-position:62% 56%}.indicador-ruta{bottom:.9rem;font-size:.65rem;letter-spacing:.08em}.indicador-ruta span{max-width:13ch;text-align:right}.lista-entregas{padding-block:.35rem}.editorial{grid-template-columns:1fr;gap:1.35rem;padding-block:3.5rem 2.5rem}.editorial .titulo-seccion{font-size:clamp(3rem,10vw,4.5rem)}.editorial-copy p{margin-bottom:1rem}.recorridos-cabecera{display:block}.recorridos-cabecera .bajada{max-width:42ch}.galeria{grid-template-columns:1fr;gap:2.5rem;margin-top:1.5rem}.destino:nth-child(n){margin-top:0}.abrir-foto{height:auto;aspect-ratio:1.32}.destino figcaption{padding-top:.9rem}.pasos{grid-template-columns:1fr;gap:1.65rem}.paso{display:grid;grid-template-columns:3.3rem 1fr;column-gap:1rem;align-items:start}.paso-numero{grid-row:span 2;font-size:3rem;margin:0}.paso h3{margin-bottom:.35rem}.proceso .boton{width:100%}.contacto .titulo-seccion{font-size:clamp(3rem,11vw,4.5rem)}.boton-cabecera{padding-inline:.85rem}.marca-logo{width:2.25rem;height:2.25rem}
+}
+@media(max-width:360px){.boton-cabecera{padding-inline:.65rem}.indicador-ruta span{display:none}}
+@media(prefers-reduced-motion:reduce){.progreso{display:none}.fondo img{transform:none}.revelar{opacity:1!important;transform:none!important;animation:none!important}}
+
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -59,6 +153,7 @@
     <symbol id="i-siguiente" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
   </svg>
   <header class="cabecera">
+    <div class="progreso" aria-hidden="true"></div>
     <div class="envoltura barra">
       <a class="marca" href="#inicio" aria-label="Rent a Car Uvas, inicio">
         <img class="marca-logo" src="./assets/favicon-volante.png" width="96" height="96" alt="">
@@ -83,13 +178,14 @@
       <div class="envoltura portada-interior">
         <h1 id="titulo">
           <span class="rubro">Alquiler de autos en Mendoza</span>
-          <span class="titular">Mendoza,<br><em>a tu ritmo.</em></span>
+          <span class="titular"><span class="linea-titulo"><span>Mendoza,</span></span><span class="linea-titulo"><span><em>a tu ritmo.</em></span></span></span>
         </h1>
         <p>Te llevamos el auto a tu hotel para que salgas directo a la ruta.</p>
         <a class="boton boton-claro" href="https://wa.me/5492617098887?text=Hola%2C%20Rent%20a%20Car%20Uvas.%20Quiero%20consultar%20disponibilidad%20de%20un%20auto%20en%20Mendoza.%20Mis%20fechas%20son%3A%20" target="_blank" rel="noopener noreferrer">
           <svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Consultar disponibilidad
         </a>
       </div>
+      <div class="indicador-ruta"><a href="#experiencia">Descubrí Mendoza</a><span>Argentina · Andes</span></div>
     </section>
 
     <section class="entregas" id="entrega" aria-labelledby="titulo-entrega">
@@ -101,9 +197,13 @@
       </div>
     </section>
 
+    <section class="envoltura editorial" id="experiencia" aria-labelledby="titulo-experiencia">
+      <div><p class="etiqueta-seccion">01 / La experiencia Uvas</p><h2 class="titulo-seccion" id="titulo-experiencia">El camino también <em>es el destino.</em></h2></div>
+      <div class="editorial-copy"><p>Una escapada entre viñedos, una tarde frente a la cordillera o un recorrido sin horarios. Elegí cómo vivir Mendoza y nosotros coordinamos tu auto.</p><a href="#recorridos">Inspirate para tu viaje <span aria-hidden="true">↗</span></a></div>
+    </section>
+
     <section class="envoltura recorridos" id="recorridos" aria-labelledby="titulo-recorridos">
-      <h2 class="titulo-seccion" id="titulo-recorridos">De los viñedos <em>a la montaña.</em></h2>
-      <p class="bajada">Tres lugares para recorrer Mendoza en auto, con tiempo para parar por el camino.</p>
+      <div class="recorridos-cabecera"><div><p class="etiqueta-seccion">02 / Explorá Mendoza</p><h2 class="titulo-seccion" id="titulo-recorridos">De los viñedos <em>a la montaña.</em></h2></div><p class="bajada">Tres lugares para recorrer Mendoza en auto, con tiempo para parar por el camino.</p></div>
       <div class="galeria">
         <figure class="destino">
           <a class="abrir-foto" href="./assets/fotos/vinedos-valle-de-uco-1200.webp" aria-label="Ampliar foto del Valle de Uco">
@@ -129,9 +229,19 @@
       </div>
     </section>
 
+    <section class="proceso" id="como-funciona" aria-labelledby="titulo-proceso">
+      <div class="envoltura">
+        <p class="etiqueta-seccion">03 / Tu próximo viaje</p>
+        <h2 class="titulo-seccion" id="titulo-proceso">De la consulta <em>a la ruta.</em></h2>
+        <ol class="pasos"><li class="paso"><span class="paso-numero" aria-hidden="true">01</span><h3>Consultá</h3><p>Escribinos por WhatsApp con las fechas de tu viaje.</p></li><li class="paso"><span class="paso-numero" aria-hidden="true">02</span><h3>Coordiná</h3><p>Consultá las opciones disponibles y acordá el lugar de entrega o retiro.</p></li><li class="paso"><span class="paso-numero" aria-hidden="true">03</span><h3>Recorré</h3><p>Recibí tu auto y empezá a descubrir Mendoza a tu ritmo.</p></li></ol>
+        <a class="boton boton-claro" href="https://wa.me/5492617098887?text=Hola%2C%20Rent%20a%20Car%20Uvas.%20Quiero%20consultar%20por%20un%20auto%20en%20Mendoza." target="_blank" rel="noopener noreferrer"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Cotizá tu auto</a>
+      </div>
+    </section>
+
     <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
       <div class="envoltura contacto-interior">
         <div class="consulta">
+          <p class="etiqueta-seccion">04 / Hablemos</p>
           <h2 class="titulo-seccion" id="titulo-contacto">¿Cuándo <em>venís?</em></h2>
           <p>Contanos tus fechas y dónde querés recibir el auto. Te pasamos la tarifa por día, semana o mes y las categorías disponibles.</p>
           <a class="boton boton-uva" href="https://wa.me/5492617098887?text=Hola%2C%20Rent%20a%20Car%20Uvas.%20Quisiera%20una%20cotizaci%C3%B3n.%20Mis%20fechas%20son%3A%20%0ALugar%20de%20entrega%3A%20" target="_blank" rel="noopener noreferrer"><svg class="icono" aria-hidden="true"><use href="#i-mensaje"/></svg>Escribir por WhatsApp</a>
@@ -182,5 +292,41 @@
       </div>
     </div>
   </dialog>
+  <script>
+    (() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reduced.matches || !('IntersectionObserver' in window)) return;
+      const root = document.documentElement;
+      const elements = document.querySelectorAll('.entrega, .editorial > div, .recorridos-cabecera > *, .destino, .proceso .etiqueta-seccion, .proceso .titulo-seccion, .paso, .proceso .boton, .contacto-interior > div');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        });
+      }, {threshold: 0.08, rootMargin: '0px 0px 0px 0px'});
+      elements.forEach((el, i) => {
+        el.style.setProperty('--demora', (i % 3) * 65 + 'ms');
+        el.classList.add('revelar');
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+        else observer.observe(el);
+      });
+      root.classList.add('motion-ready');
+      const bar = document.querySelector('.progreso');
+      let pending = false;
+      function update() {
+        const range = root.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0) + ')';
+        pending = false;
+      }
+      const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+      window.addEventListener('scroll', schedule, {passive:true});
+      window.addEventListener('resize', schedule);
+      update();
+      reduced.addEventListener?.('change', event => {
+        if (event.matches) { observer.disconnect(); root.classList.remove('motion-ready'); elements.forEach(el => el.classList.add('visible')); }
+      });
+    })();
+  </script>
 </body>
 </html>
